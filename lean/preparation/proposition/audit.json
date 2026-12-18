@@ -1,0 +1,49 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "Face coordinates minus one, zero and one give the one endpoint, both endpoints and the zero endpoint, respectively. At dimension zero all tuple spaces have a single element and the only face is the whole singleton cube.",
+      "clause": "tiling-and-window",
+      "conclusion": "The range of the blocks indexed by binary tuples is the set of the original partitions at all cube vertices plus the shift. The image of face words is taken as actual sets of integer points, which is the ground family for Theorem 2.1.",
+      "definitions": "Target.lean lines 3–28 define integer tuples, binary tuples, signed faces, the unique remainder, the image of the signed words whose translated origins are in T, and the range of these blocks. The inequalities for u and u+y give the face in Section 2.1, equation (2.1).",
+      "dependencies": "Paper Section 2.1, equations (2.1)–(2.3) and Theorem 2.1, justify the geometric correspondence. The pinned file gives matching definitions at lines 33–72 and 110–116. Lines 452–470 and 477–508 check that each inner block partitions the cube and that each signed face lies in exactly one window block.",
+      "hypotheses": "Unique remainders express coverage and disjointness of the translates of the cube. At a window label a equal to the shift plus a bit vector, membership of a face is exactly the existence of the origin a minus its face word in T, as in equation (2.3).",
+      "nonvacuity": "The even integer vectors give a tiling in every dimension, since coordinate parities determine a unique bit vector. The cube contains its zero vertex, so every window block contains the face through that vertex.",
+      "quantifiers": "The target binds every natural dimension and origin set. IsTiling quantifies over every integer point and gives exactly one bit tuple at each point. The face word and coordinate maps range over every coordinate of that same dimension.",
+      "scope_and_credit": "The paper’s three authors supply the definitions and Theorem 2.1. The remainder notation uses their tiling hypothesis for arbitrary origin sets, with the lattice representative map in Section 2.3 as a special case.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At identical shifts the test compares the same relation, and when the two words agree the equality is reflexive at both positions. In dimension zero the unique face occupies the unique block at the unique shift.",
+      "clause": "pairwise-shift-comparison",
+      "conclusion": "Equality of the sets of blocks gives identical same-block relations on all face pairs. Conversely, choosing any face in a block recovers that block as exactly the faces related to the chosen one. The displayed equivalence of the two remainder equalities is precisely equality of those relations.",
+      "definitions": "A face word y is in the block labeled by b precisely when the shift plus the vertex of b minus y is in T. The complement of b is then the unique remainder at the shift plus the all-ones vector minus y, which fixes the sign and, by uniqueness, the label.",
+      "dependencies": "The pinned sameBlock_iff at lines 129–153 supplies the complement calculation. The pinned lines 853–905 recover the sets of blocks from the same-block relation and prove CubeTilingWindows.windowPartition_eq_iff at lines 900–905, matching Target.lean lines 32–38.",
+      "hypotheses": "Both directions use the same IsTiling hypothesis and the same definition of the face at each shift. The signed-face map is injective. Each face has a unique block and every block contains a face.",
+      "nonvacuity": "In the two-dimensional tiling with odd horizontal origins in the strip at height zero and even horizontal origins in every other even-height strip, choose face words (0,1) and (0,-1). The shifts (-1,2) and (-1,0) compare respective point pairs (0,2),(0,4) and (0,0),(0,2). The first remainders agree and the second differ, so the test detects different windows.",
+      "quantifiers": "Both shifts are arbitrary integer points for the same given tiling. The test quantifies universally over pairs of signed face words and includes equal words, equal shifts and arbitrary displacements between shifts.",
+      "scope_and_credit": "The test addresses the paper’s shift question for all tilings. The paper’s Theorem 2.1 provides the partition property and is credited to Grytczuk, Kisielewicz and Przesławski. The pinned Trureturing theorem gives the comparison, with Loning recorded as the file’s Git author.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The odd origins in dimension one give a constant window with period subgroup the even integers, and zero is outside the origin set. In dimension zero the group and origin set are singletons, the index is one and there are no coordinates for the last assertion.",
+      "clause": "constant-window-coset",
+      "conclusion": "If windows are constant, any short displacement giving equal remainders at one point gives equal remainders everywhere. Projecting a coordinate path onto tile origins gives a sum of these periods, so all origins are in one coset and the period orbit of any origin recovers exactly that coset. Conversely, in a coset tiling equal remainders mean that the point difference lies in H, and either shift gives the same difference w minus y. The quotient has one class per bit vector, both global period tests recover H, and its index times every coordinate unit vector lies in H, yielding full rank.",
+      "definitions": "Membership of x in T is equivalent to membership of x minus t in H, the definition of a coset. The first period condition is pointwise equality of the remainder, and the second is pointwise preservation of membership in the origin set. Equality of propositions in the upstream period subgroup is equivalent to the frozen membership biconditional.",
+      "dependencies": "The pinned short-period and projected-path argument is at lines 202–299. Lines 301–397 cover the converse, both period groups, the quotient index and coordinate multiples. CubeTilingWindows.windowPartition_constant_iff_coset at lines 908–922 assembles them and matches Target.lean lines 39–47.",
+      "hypotheses": "The subgroup criterion is inside the universal tiling premise. A coset of index two to the dimension is used with the given tiling hypothesis, which ensures the bits represent the quotient uniquely. No hypothesis forces the translate or its origin set to contain the zero point.",
+      "nonvacuity": "The odd origins tile the integers by pairs starting at each odd integer and give a concrete coset with constant windows. For a varying example, take the two-dimensional strip tiling from the preceding clause. The difference of the origins (0,4) and (0,2) is (0,2), whose addition takes the origin (1,0) to (1,2) outside the origin set, ruling out a coset.",
+      "quantifiers": "All shifts are compared, with no restriction on their displacements. The witnesses are an arbitrary integer translate and an additive subgroup. Its two membership tests quantify over every displacement and every integer point, and the coordinate multiple is required for each coordinate.",
+      "scope_and_credit": "Section 10 credits the paper’s authors for the lattice observation and the question. The coset classification and period conclusions are the later Trureturing result. The saved reference is correctly marked prior-solution and credits Git author Loning, whose file commit is dd1cee06cfe4c5ef0594050d817bd388762dbcf4. The saved locator ends at line 926 although the pinned file ends at line 924. Both theorem declarations and their proofs lie within lines 900–922.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "11d7a568cc3dcaaa25a13fd4bef1dee1ea376e7ca0f5c7849dfedc22978d5043",
+  "repository": "lean4human/L4H-20261218-014150-5117-EqualityAndShiftInvarianceOfDiscreteCubeTilingWindows",
+  "reviewer_operation": "site-review-n0IlG9jlDhy9VS3QlM4el6zU95DxvQMh6cKuSvOaPRg",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The definitions recover the original window as an unindexed set of blocks of actual cube faces. The first target conjunct compares any two positions in any fixed tiling by testing precisely which pairs of faces share a block. The second target conjunct identifies every tiling with constant windows and gives the exact common group of remainder and origin-set periods, its index and its coordinate multiples. Together they answer the shift-dependence question in the second sentence of Question 10.1, including the lattice case noted by the authors and the additional constant cases that arise from translating such lattices. The first sentence of Question 10.1, on realizability of candidate windows, is a separate problem. The paper proves the window partition theorem in Section 2.1 and describes the lattice case in Sections 2.3 and 10. The pinned Trureturing declarations prove both frozen conjuncts.",
+  "source_digest": "ef87d58ded872f8af139731a5ce9f5837564300de7885348bda07c6d4546ed58",
+  "target_id": "proposition"
+}
