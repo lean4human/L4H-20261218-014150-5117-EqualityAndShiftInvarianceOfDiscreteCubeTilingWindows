@@ -9,5 +9,35 @@
   "harness_revision": "4b61356bc65d05ed90cee2f342db5cae1e8c2381",
   "repository": "lean4human/L4H-20261218-014150-5117-EqualityAndShiftInvarianceOfDiscreteCubeTilingWindows",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "state": "preparing",
+      "target_digest": "b37a16795346a9fdfccec82b0c4454d4c3fe2095e5267d8c3c9b853f29c1db43",
+      "source": {
+        "revision": "1c9504bc221db5f33738f1a5949dea0166767f59",
+        "path": "README.md",
+        "sha256": "ef87d58ded872f8af139731a5ce9f5837564300de7885348bda07c6d4546ed58",
+        "authors": [
+          "Jarosław Grytczuk",
+          "Andrzej P. Kisielewicz",
+          "Krzysztof Przesławski"
+        ],
+        "locator": "arXiv 2611.12239v1, page 21, Section 10, Question 10.1, second sentence. The objects are defined in Section 2, equations (2.1) to (2.3) and Theorem 2.1.",
+        "prior_credit": "Grytczuk, Kisielewicz and Przesławski posed the shift question and observed constancy for a full-rank sublattice of origins. The cited Trureturing formalization, authored in Git by Loning, proves the pairwise equality test and the coset characterization with the common period subgroup."
+      },
+      "reading": {
+        "en": {
+          "statement": "For every such tiling, both claims hold.\n\n1. For any two shifts $z,z'\\in\\mathbb Z^d$, the sets $W_T(z)$ and $W_T(z')$ are equal if and only if for every pair $y,w\\in\\Delta_d$,\n   $$\\bigl(r_T(z+\\mathbf 1-y)=r_T(z+\\mathbf 1-w)\\bigr)\n   \\quad\\Longleftrightarrow\\quad\n   \\bigl(r_T(z'+\\mathbf 1-y)=r_T(z'+\\mathbf 1-w)\\bigr).$$\n   Each remainder equality records whether $F_y$ and $F_w$ lie in the same block at that shift.\n\n2. The set $W_T(z)$ is constant over all shifts if and only if $T=t+H$ for some $t\\in\\mathbb Z^d$ and additive subgroup $H\\le\\mathbb Z^d$ of index $2^d$. The subgroup $H$ consists exactly of the shifts $h$ with $r_T(x+h)=r_T(x)$ for all $x$. It also consists exactly of the shifts $h$ with $x+h\\in T$ if and only if $x\\in T$ for all $x$. It contains each $2^d e_i$ and therefore has full rank.\n\nIn a coset tiling, equality of two remainders is equivalent to the difference of their arguments lying in $H$. In the first claim this difference is $w-y$ at either shift. For example, in dimension one the odd origins $T=1+2\\mathbb Z$ omit zero and hence fail the subgroup condition, yet the windows are constant.",
+          "title": "Equality and shift invariance of windows in discrete cube tilings",
+          "value": "The pointwise test decides equality at any two chosen shifts. The coset classification identifies all tilings whose windows agree at every shift and explains the role of translates of lattices."
+        },
+        "zh": {
+          "statement": "对每个这样的铺砌，以下两条都成立。\n\n1. 对任意两个平移量 $z,z'\\in\\mathbb Z^d$，集合 $W_T(z)$ 与 $W_T(z')$ 相等，当且仅当对每一对 $y,w\\in\\Delta_d$ 都有\n   $$\\bigl(r_T(z+\\mathbf 1-y)=r_T(z+\\mathbf 1-w)\\bigr)\n   \\quad\\Longleftrightarrow\\quad\n   \\bigl(r_T(z'+\\mathbf 1-y)=r_T(z'+\\mathbf 1-w)\\bigr).$$\n   每个余量等式表示 $F_y$ 与 $F_w$ 是否在对应窗口的同一划分块中。\n\n2. 集合 $W_T(z)$ 对所有平移量均相同，当且仅当原点集 $T=t+H$，其中 $t\\in\\mathbb Z^d$，$H\\le\\mathbb Z^d$ 是指数为 $2^d$ 的加法子群。$H$ 恰由使每个 $x$ 都满足 $r_T(x+h)=r_T(x)$ 的平移量 $h$ 组成。它也恰由使每个 $x$ 都满足 $x+h\\in T$ 当且仅当 $x\\in T$ 的平移量 $h$ 组成。$H$ 包含每个 $2^d e_i$，因此是满秩的。\n\n当原点集为陪集时，两个余量相等当且仅当它们的自变量之差属于 $H$。在第一条中，两个窗口的这个差都是 $w-y$。例如，一维中由奇数构成的原点集 $T=1+2\\mathbb Z$ 不含零，因而不满足子群条件，窗口划分却对所有平移都相同。",
+          "title": "离散立方体铺砌的窗口划分相等与平移不变判据",
+          "value": "逐点判据可以判断任意两个指定平移下的窗口划分是否相等。陪集刻画说明了哪些铺砌的窗口划分在所有平移下都相同，并解释了平移后的格为何也能给出这样的铺砌。"
+        }
+      }
+    }
+  }
 }
