@@ -12,20 +12,6 @@
   "targets": {
     "proposition": {
       "kind": "open-question",
-      "state": "preparing",
-      "target_digest": "b37a16795346a9fdfccec82b0c4454d4c3fe2095e5267d8c3c9b853f29c1db43",
-      "source": {
-        "revision": "1c9504bc221db5f33738f1a5949dea0166767f59",
-        "path": "README.md",
-        "sha256": "ef87d58ded872f8af139731a5ce9f5837564300de7885348bda07c6d4546ed58",
-        "authors": [
-          "Jarosław Grytczuk",
-          "Andrzej P. Kisielewicz",
-          "Krzysztof Przesławski"
-        ],
-        "locator": "arXiv 2611.12239v1, page 21, Section 10, Question 10.1, second sentence. The objects are defined in Section 2, equations (2.1) to (2.3) and Theorem 2.1.",
-        "prior_credit": "Grytczuk, Kisielewicz and Przesławski posed the shift question and observed constancy for a full-rank sublattice of origins. The cited Trureturing formalization, authored in Git by Loning, proves the pairwise equality test and the coset characterization with the common period subgroup."
-      },
       "reading": {
         "en": {
           "statement": "For every such tiling, both claims hold.\n\n1. For any two shifts $z,z'\\in\\mathbb Z^d$, the sets $W_T(z)$ and $W_T(z')$ are equal if and only if for every pair $y,w\\in\\Delta_d$,\n   $$\\bigl(r_T(z+\\mathbf 1-y)=r_T(z+\\mathbf 1-w)\\bigr)\n   \\quad\\Longleftrightarrow\\quad\n   \\bigl(r_T(z'+\\mathbf 1-y)=r_T(z'+\\mathbf 1-w)\\bigr).$$\n   Each remainder equality records whether $F_y$ and $F_w$ lie in the same block at that shift.\n\n2. The set $W_T(z)$ is constant over all shifts if and only if $T=t+H$ for some $t\\in\\mathbb Z^d$ and additive subgroup $H\\le\\mathbb Z^d$ of index $2^d$. The subgroup $H$ consists exactly of the shifts $h$ with $r_T(x+h)=r_T(x)$ for all $x$. It also consists exactly of the shifts $h$ with $x+h\\in T$ if and only if $x\\in T$ for all $x$. It contains each $2^d e_i$ and therefore has full rank.\n\nIn a coset tiling, equality of two remainders is equivalent to the difference of their arguments lying in $H$. In the first claim this difference is $w-y$ at either shift. For example, in dimension one the odd origins $T=1+2\\mathbb Z$ omit zero and hence fail the subgroup condition, yet the windows are constant.",
@@ -37,7 +23,45 @@
           "title": "离散立方体铺砌的窗口划分相等与平移不变判据",
           "value": "逐点判据可以判断任意两个指定平移下的窗口划分是否相等。陪集刻画说明了哪些铺砌的窗口划分在所有平移下都相同，并解释了平移后的格为何也能给出这样的铺砌。"
         }
-      }
+      },
+      "review": {
+        "boundary_cases": "At dimension zero there is one point, one possible tile origin, one face, one block and one quotient class. The coordinate-period statement has an empty index set. The tests also include identical face words and identical shifts, for which the relevant equalities are reflexive.",
+        "correspondence": {
+          "conclusion": "The two-shift result gives an if and only if using every pair of signed faces. The all-shifts result gives an if and only if with a translate of the common period subgroup, with index two to the dimension and the corresponding coordinate multiples.",
+          "correspondence": "Each face has one block label, the bitwise complement of the remainder at the shift plus the all-ones vector minus the face word. Thus equality of all same-block tests recovers equality of the literal sets of blocks. The subgroup in the classification is determined by either global period test.",
+          "definitions": "Section 2.1, equations (2.1) to (2.3) and Theorem 2.1 provide the discrete cube, its signed faces and the partition of the face family by the window blocks. Section 2.3 identifies the lattice case with a complete set of quotient representatives. The frozen manuscript extends the representative notation to the unique tile remainder of every point in any tiling.",
+          "hypotheses": "The only standing geometric hypothesis is that the translates of the binary cube by the given origin set partition the integer lattice. It is encoded by existence and uniqueness of the bit-vector remainder at each integer point.",
+          "reviewer": "site-review-n0IlG9jlDhy9VS3QlM4el6zU95DxvQMh6cKuSvOaPRg",
+          "scope": "The second sentence of Question 10.1 concerns variation for a fixed tiling. The first sentence asks which candidate collections are realizable by some tiling and has its own declaration, CubeTilingWindows.compatibleLabeling_iff_realizable, at lines 837–840 of the pinned file. The frozen target covers the second question in the setting of all tilings and recovers the authors’ lattice observation.",
+          "source_statement": "Page 21, Section 10, Question 10.1 and the following observation, from the frozen text extraction:\n\nQuestion 10.1. Which partitions of Kd into partitions of Kd arise as {ΠTa : a ∈ Kd + z}\nfrom a discrete cube tiling? How does this collection depend on z when T is not a lattice?\n   For a lattice, changing z merely permutes the coset representatives and leaves the unindexed\ncollection unchanged. No such periodicity argument is available for a general translation set."
+        },
+        "dependencies": "The decision uses the frozen manuscript and Target.lean at the context revision, the paper arXiv 2611.12239v1 Sections 2 and 10, and D5/S3/Arith/Lattices/CubeTilingWindows.lean at commit 060fac089551160835dd585d40de3b7a4de1c0c2. The pinned proofs are checked by source inspection. The formulas in both saved languages parsed with the site-pinned KaTeX 0.19.1.",
+        "domains": "The dimension ranges over the natural numbers. Points and shifts are arbitrary integer tuples, remainders are binary tuples, and signed face words have coordinates from minus one to one. The period subgroup is additive in the full integer lattice.",
+        "evidence": {
+          "audit_sha256": "343be02073c7e08ecea612eeceb50ed5a821de40fbb0e4d906930b87d424225a",
+          "owner_pull_request": 1,
+          "proposal_sha256": "11d7a568cc3dcaaa25a13fd4bef1dee1ea376e7ca0f5c7849dfedc22978d5043"
+        },
+        "nonvacuity": "Even coordinate origins give a tiling in every dimension. Odd origins in dimension one give a constant window and require a translated subgroup. In dimension two, shifting the origins on one horizontal strip by one unit while keeping the other strips aligned gives a tiling with varying windows.",
+        "preparer": "site-publication-1c9504bc221db5f33738f1a5949dea0166767f59",
+        "reviewer": "site-review-n0IlG9jlDhy9VS3QlM4el6zU95DxvQMh6cKuSvOaPRg",
+        "source_sha256": "ef87d58ded872f8af139731a5ce9f5837564300de7885348bda07c6d4546ed58",
+        "target_digest": "b37a16795346a9fdfccec82b0c4454d4c3fe2095e5267d8c3c9b853f29c1db43"
+      },
+      "source": {
+        "authors": [
+          "Jarosław Grytczuk",
+          "Andrzej P. Kisielewicz",
+          "Krzysztof Przesławski"
+        ],
+        "locator": "arXiv 2611.12239v1, page 21, Section 10, Question 10.1, second sentence. The objects are defined in Section 2, equations (2.1) to (2.3) and Theorem 2.1.",
+        "path": "README.md",
+        "prior_credit": "Grytczuk, Kisielewicz and Przesławski posed the shift question and observed constancy for a full-rank sublattice of origins. The cited Trureturing formalization, authored in Git by Loning, proves the pairwise equality test and the coset characterization with the common period subgroup.",
+        "revision": "1c9504bc221db5f33738f1a5949dea0166767f59",
+        "sha256": "ef87d58ded872f8af139731a5ce9f5837564300de7885348bda07c6d4546ed58"
+      },
+      "state": "ready",
+      "target_digest": "b37a16795346a9fdfccec82b0c4454d4c3fe2095e5267d8c3c9b853f29c1db43"
     }
   }
 }
